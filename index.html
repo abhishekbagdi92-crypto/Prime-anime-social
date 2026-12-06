@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="OtakuCircle — a place for anime fans to discover, discuss, and connect.">
+  <title>OtakuCircle — Anime, together.</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101014;--panel:#19191f;--panel2:#22222a;--text:#f6f5f7;--muted:#a4a1ae;--accent:#b8a0ff;--line:#30303a}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    button,input{font:inherit}button{cursor:pointer}.app{max-width:1120px;margin:auto;min-height:100vh;display:grid;grid-template-columns:220px minmax(0,1fr) 260px;gap:22px;padding:24px}
+    aside{position:sticky;top:20px;height:calc(100vh - 40px)}.brand{font-size:21px;font-weight:800;letter-spacing:-.8px;margin:4px 0 28px}.brand span{color:var(--accent)}.nav{display:grid;gap:8px}.nav button,.mobile-nav button{border:0;color:var(--muted);background:transparent;text-align:left;padding:12px;border-radius:12px}.nav button.active,.nav button:hover,.mobile-nav button.active{background:var(--panel2);color:var(--text)}.nav .nav-icon{display:inline-block;width:28px;color:var(--accent)}.profile-mini{position:absolute;bottom:0;left:0;right:0;display:flex;gap:10px;align-items:center;padding:12px;border-top:1px solid var(--line)}
+    .avatar{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#8266e8,#ed9fbe);font-weight:800;color:#17131f;flex:none}.muted{color:var(--muted)}.tiny{font-size:12px}.main{min-width:0}.topline{display:flex;justify-content:space-between;align-items:center;margin:4px 0 22px}.topline h1{font-size:23px;letter-spacing:-.8px;margin:0}.pill{border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--muted);background:transparent}
+    .welcome{padding:22px;border:1px solid #383044;border-radius:20px;background:radial-gradient(ellipse at top right,#40305c 0%,transparent 55%),var(--panel);margin-bottom:18px}.eyebrow{color:var(--accent);font-size:12px;text-transform:uppercase;font-weight:800;letter-spacing:1.4px}.welcome h2{font-size:28px;line-height:1.15;letter-spacing:-1px;margin:8px 0}.welcome p{color:#c4bfce;max-width:440px;margin:0 0 16px}.primary{background:var(--accent);color:#17121f;border:0;border-radius:12px;padding:10px 15px;font-weight:800}.composer,.post,.side-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}.composer-row{display:flex;gap:10px;align-items:center}.composer input{width:100%;background:var(--panel2);border:1px solid transparent;color:var(--text);border-radius:12px;padding:12px;outline:none}.composer input:focus,.search:focus{border-color:var(--accent)}.composer-actions{display:flex;justify-content:space-between;align-items:center;margin-top:12px}.composer-actions span{font-size:12px;color:var(--muted)}.post-head{display:flex;align-items:center;gap:10px}.post-head strong{display:block}.post p{color:#dedbe5}.tag{font-size:11px;border-radius:6px;background:#302641;color:#d4c5ff;padding:4px 7px}.art{height:150px;border-radius:12px;margin:14px 0;background:linear-gradient(130deg,#252142,#704c87 55%,#e4a2a9);display:flex;align-items:end;padding:15px;font-weight:800;font-size:20px;letter-spacing:-.5px}.art.two{background:linear-gradient(130deg,#132b39,#2c7581 55%,#e5c58d)}.post-actions{display:flex;gap:18px;color:var(--muted);font-size:13px}.post-actions button{background:none;border:0;color:inherit;padding:3px 0}.post-actions button:hover,.post-actions button.liked{color:#ff8db2}.side-title{font-weight:800;margin:0 0 12px}.search{width:100%;padding:11px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--text);margin:0 0 18px;outline:none}.trend{padding:11px 0;border-bottom:1px solid var(--line)}.trend:last-child{border:0}.trend strong{display:block}.people{display:flex;align-items:center;gap:10px;margin:13px 0}.follow{margin-left:auto;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--text);padding:6px 10px;font-size:12px}.follow.following{background:var(--accent);color:#17121f;border-color:var(--accent)}.mobile-nav{display:none}.notice{font-size:12px;color:var(--muted);text-align:center;padding:12px}
+    @media(max-width:900px){.app{grid-template-columns:190px minmax(0,1fr);padding:18px}.right{display:none}}
+    @media(max-width:620px){.app{display:block;padding:16px 14px 88px}.left{display:none}.topline{margin:2px 0 18px}.topline h1{font-size:21px}.welcome{padding:19px}.welcome h2{font-size:25px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:5;justify-content:space-around;background:#17171d;border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}.mobile-nav button{font-size:11px;text-align:center;padding:8px 10px}.mobile-nav button span{display:block;font-size:18px}.composer,.post{padding:13px}.art{height:130px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="left">
+      <div class="brand">Otaku<span>Circle</span> ✦</div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="active" data-view="Home"><span class="nav-icon">⌂</span>Home</button>
+        <button data-view="Explore"><span class="nav-icon">⌕</span>Explore</button>
+        <button data-view="Communities"><span class="nav-icon">◎</span>Communities</button>
+        <button data-view="Messages"><span class="nav-icon">✉</span>Messages</button>
+        <button data-view="Bookmarks"><span class="nav-icon">♧</span>Bookmarks</button>
+      </nav>
+      <div class="profile-mini"><div class="avatar">O</div><div><strong>You</strong><div class="muted tiny">@yourhandle</div></div></div>
+    </aside>
+    <main class="main">
+      <div class="topline"><h1 id="page-title">Your anime universe</h1><button class="pill" id="theme-note" type="button" aria-label="Demo status">✦ Preview</button></div>
+      <section class="welcome"><div class="eyebrow">Your people. Your fandom.</div><h2>Anime is better<br>together.</h2><p>Find your circle, share your theories, and celebrate the stories you love.</p><button class="primary" id="explore-btn">Explore the community ↗</button></section>
+      <section class="composer" aria-label="Create a post"><div class="composer-row"><div class="avatar">O</div><input id="post-input" maxlength="240" placeholder="What are you watching lately?" aria-label="Write a post"></div><div class="composer-actions"><span>✦ Keep it kind. Keep it anime.</span><button class="primary" id="post-btn">Post</button></div></section>
+      <div class="topline"><h1 style="font-size:18px">Community feed</h1><button class="pill" id="feed-filter">For you ▾</button></div>
+      <section id="feed" aria-live="polite">
+        <article class="post"><div class="post-head"><div class="avatar">M</div><div><strong>Mika Tanaka <span class="tag">ANIME TALK</span></strong><div class="muted tiny">@mika_draws · 2h</div></div></div><p>That feeling when an opening song hits and you suddenly remember every single scene. Anime soundtracks really are something else. 🎧</p><div class="art">SOUNDTRACKS THAT STAY ✦</div><div class="post-actions"><button class="like-btn">♡ <span>128</span> Likes</button><button class="comment-btn">◯ 24 Comments</button><button class="save-btn">♧ Save</button></div></article>
+        <article class="post"><div class="post-head"><div class="avatar">R</div><div><strong>Ren's Watchlist <span class="tag">DISCUSSION</span></strong><div class="muted tiny">@renwatches · 4h</div></div></div><p>Question for the community: what anime would you recommend to someone who wants a story with great world-building?</p><div class="art two">LET'S TALK WORLDS 🌏</div><div class="post-actions"><button class="like-btn">♡ <span>86</span> Likes</button><button class="comment-btn">◯ 19 Comments</button><button class="save-btn">♧ Save</button></div></article>
+      </section>
+      <p class="notice">OtakuCircle is a prototype. Posts and interactions stay in this page only.</p>
+    </main>
+    <aside class="right">
+      <input class="search" id="search" placeholder="⌕  Search OtakuCircle" aria-label="Search posts">
+      <section class="side-card"><h2 class="side-title">Trending in anime</h2><div class="trend"><div class="muted tiny">TRENDING · DISCUSSION</div><strong>#AnimeOpenings</strong><div class="muted tiny">2,481 posts</div></div><div class="trend"><div class="muted tiny">COMMUNITY</div><strong>#MangaMonday</strong><div class="muted tiny">1,306 posts</div></div><div class="trend"><div class="muted tiny">TRENDING · WATCHLIST</div><strong>#WhatToWatch</strong><div class="muted tiny">986 posts</div></div></section>
+      <section class="side-card"><h2 class="side-title">People to discover</h2><div class="people"><div class="avatar">A</div><div><strong>Akira</strong><div class="muted tiny">@akira_amv</div></div><button class="follow">Follow</button></div><div class="people"><div class="avatar">Y</div><div><strong>Yuna Reads</strong><div class="muted tiny">@yuna_manga</div></div><button class="follow">Follow</button></div><div class="people"><div class="avatar">K</div><div><strong>Kaito</strong><div class="muted tiny">@kaito.cos</div></div><button class="follow">Follow</button></div></section>
+    </aside>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile navigation"><button class="active" data-view="Home"><span>⌂</span>Home</button><button data-view="Explore"><span>⌕</span>Explore</button><button data-view="Communities"><span>◎</span>Groups</button><button data-view="Messages"><span>✉</span>Inbox</button><button data-view="Bookmarks"><span>♧</span>Saved</button></nav>
+  <script>
+    const feed = document.getElementById('feed');
+    const input = document.getElementById('post-input');
+    function escapeHTML(value){return value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+    document.getElementById('post-btn').addEventListener('click',()=>{
+      const text=input.value.trim(); if(!text){input.focus();return;}
+      const article=document.createElement('article'); article.className='post';
+      article.innerHTML='<div class="post-head"><div class="avatar">Y</div><div><strong>You <span class="tag">YOUR POST</span></strong><div class="muted tiny">@yourhandle · just now</div></div></div><p>'+escapeHTML(text)+'</p><div class="post-actions"><button class="like-btn">♡ <span>0</span> Likes</button><button class="comment-btn">◯ Comments</button><button class="save-btn">♧ Save</button></div>';
+      feed.prepend(article); input.value=''; article.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+    document.addEventListener('click',e=>{
+      const like=e.target.closest('.like-btn'); if(like){const span=like.querySelector('span');let n=Number(span.textContent);if(like.classList.toggle('liked'))n++;else n--;span.textContent=n;like.firstChild.textContent=like.classList.contains('liked')?'♥ ':'♡ ';return;}
+      const save=e.target.closest('.save-btn');if(save){save.classList.toggle('liked');save.textContent=save.classList.contains('liked')?'✓ Saved':'♧ Save';return;}
+      const follow=e.target.closest('.follow');if(follow){follow.classList.toggle('following');follow.textContent=follow.classList.contains('following')?'Following':'Follow';return;}
+      const comment=e.target.closest('.comment-btn');if(comment){alert('Comments are a demo feature. Community accounts will be added in a future version.');}
+    });
+    document.querySelectorAll('[data-view]').forEach(btn=>btn.addEventListener('click',()=>{
+      document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===btn.dataset.view));
+      document.getElementById('page-title').textContent=btn.dataset.view==='Home'?'Your anime universe':btn.dataset.view;
+      if(btn.dataset.view==='Explore')document.getElementById('search').focus();
+      if(btn.dataset.view!=='Home')alert(btn.dataset.view+' is part of the prototype navigation. More features are coming.');
+    }));
+    document.getElementById('explore-btn').addEventListener('click',()=>{document.getElementById('search').focus();document.getElementById('search').scrollIntoView({behavior:'smooth',block:'center'});});
+    document.getElementById('search').addEventListener('input',e=>{
+      const query=e.target.value.toLowerCase();
+      feed.querySelectorAll('.post').forEach(post=>post.hidden=!post.textContent.toLowerCase().includes(query));
+    });
+    document.getElementById('feed-filter').addEventListener('click',e=>{e.currentTarget.textContent=e.currentTarget.textContent.includes('For you')?'Latest ✓':'For you ▾';});
+  </script>
+</body>
+</html>
